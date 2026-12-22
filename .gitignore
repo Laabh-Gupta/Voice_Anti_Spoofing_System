@@ -93,3 +93,10 @@ prototyping_dataset
 !/FakeVsRealDataset(for-original)/training/real/file1.wav
 !/FakeVsRealDataset(for-original)/validation/fake/file1.mp3
 !/FakeVsRealDataset(for-original)/validation/real/file4.wav
+.venv/
+__pycache__/
+models/
+runs/
+!voice/compact.pth
+.env
+.env.local

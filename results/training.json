@@ -1,0 +1,420 @@
+{
+  "selected_epoch": 10,
+  "validation": [
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.99,
+        "real_flagged_fake": 0.012,
+        "fake_missed": 0.008,
+        "confusion_fake_real": [
+          [
+            496,
+            4
+          ],
+          [
+            6,
+            494
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.964,
+        "real_flagged_fake": 0.05,
+        "fake_missed": 0.022,
+        "confusion_fake_real": [
+          [
+            489,
+            11
+          ],
+          [
+            25,
+            475
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.967,
+        "real_flagged_fake": 0.0,
+        "fake_missed": 0.066,
+        "confusion_fake_real": [
+          [
+            467,
+            33
+          ],
+          [
+            0,
+            500
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.87,
+        "real_flagged_fake": 0.0,
+        "fake_missed": 0.26,
+        "confusion_fake_real": [
+          [
+            370,
+            130
+          ],
+          [
+            0,
+            500
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.975,
+        "real_flagged_fake": 0.05,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            25,
+            475
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.931,
+        "real_flagged_fake": 0.136,
+        "fake_missed": 0.002,
+        "confusion_fake_real": [
+          [
+            499,
+            1
+          ],
+          [
+            68,
+            432
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.985,
+        "real_flagged_fake": 0.03,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            15,
+            485
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.96,
+        "real_flagged_fake": 0.08,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            40,
+            460
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.995,
+        "real_flagged_fake": 0.01,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            5,
+            495
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.981,
+        "real_flagged_fake": 0.038,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            19,
+            481
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.996,
+        "real_flagged_fake": 0.008,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            4,
+            496
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.989,
+        "real_flagged_fake": 0.022,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            11,
+            489
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.998,
+        "real_flagged_fake": 0.004,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            2,
+            498
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.99,
+        "real_flagged_fake": 0.008,
+        "fake_missed": 0.012,
+        "confusion_fake_real": [
+          [
+            494,
+            6
+          ],
+          [
+            4,
+            496
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 1.0,
+        "real_flagged_fake": 0.0,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            0,
+            500
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.972,
+        "real_flagged_fake": 0.002,
+        "fake_missed": 0.054,
+        "confusion_fake_real": [
+          [
+            473,
+            27
+          ],
+          [
+            1,
+            499
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.998,
+        "real_flagged_fake": 0.002,
+        "fake_missed": 0.002,
+        "confusion_fake_real": [
+          [
+            499,
+            1
+          ],
+          [
+            1,
+            499
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.995,
+        "real_flagged_fake": 0.004,
+        "fake_missed": 0.006,
+        "confusion_fake_real": [
+          [
+            497,
+            3
+          ],
+          [
+            2,
+            498
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.999,
+        "real_flagged_fake": 0.002,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            1,
+            499
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.997,
+        "real_flagged_fake": 0.006,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            3,
+            497
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.998,
+        "real_flagged_fake": 0.004,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            2,
+            498
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.996,
+        "real_flagged_fake": 0.008,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            4,
+            496
+          ]
+        ]
+      }
+    },
+    {
+      "original": {
+        "count": 1000,
+        "balanced_accuracy": 0.999,
+        "real_flagged_fake": 0.002,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            1,
+            499
+          ]
+        ]
+      },
+      "rerecorded": {
+        "count": 1000,
+        "balanced_accuracy": 0.997,
+        "real_flagged_fake": 0.006,
+        "fake_missed": 0.0,
+        "confusion_fake_real": [
+          [
+            500,
+            0
+          ],
+          [
+            3,
+            497
+          ]
+        ]
+      }
+    }
+  ],
+  "seed": 42,
+  "epochs": 12,
+  "train": 12000,
+  "val": 2000,
+  "batch": 32,
+  "per_class": 3000,
+  "val_per_class": 500
+}

@@ -1,93 +1,54 @@
 # Voice Anti-Spoofing System
 
-**Comparative deep learning for human-versus-generated speech.**
+[Try Trace](https://anti-spoofing.netlify.app/) · [Voice web app](https://github.com/Laabh-Gupta/Voice-Anti-Spoofing-Web-App) · [Unified backend](https://github.com/Laabh-Gupta/Anti-Spoofing) · [Baseline artifacts](https://huggingface.co/LaabhGupta/voice-antispoofing)
 
-[Deployed web frontend](https://voiceantispoofing.netlify.app/) · [Web application source](https://github.com/Laabh-Gupta/Voice-Anti-Spoofing-Web-App) · [Model artifacts](https://huggingface.co/LaabhGupta/voice-antispoofing)
+This repository contains the compact speech CNN used by Trace, its training and evaluation scripts, and the earlier CNN and Vision Transformer notebooks. The model looks for signs of speech synthesis. Re-recording, compression, microphones, unfamiliar languages and new synthesis systems can change the result.
 
-This project explores how Mel spectrograms, convolutional networks and a Vision Transformer distinguish real speech from synthesized speech. My work spans preprocessing, model comparison, augmented fine-tuning and a separate React/FastAPI serving application.
+## Check a recording
 
-This repository is a **smaller variant of the original project**. Its notebooks expose the experimental method; the original-project performance figures below come from a separate evaluation, as confirmed by the author.
+Use Python 3.12 or 3.13. Create a virtual environment with `python -m venv .venv`, activate it and run these commands from the repository root. The bundled [compact checkpoint](voice/compact.pth) works offline.
 
-## Dataset & input
-
-The experiments use [The Fake or Real Dataset](https://www.kaggle.com/datasets/mohammedabdeldayem/the-fake-or-real-dataset), including `for-original` and early `for-rerec` work. Obtain data under its applicable terms.
-
-The fine-tuning notebook expects `training/`, `validation/` and `testing/` beneath its configurable `DATA_DIR`, with `fake/` and `real/` class directories. The committed configuration points to `prototyping_dataset`; set it explicitly for your local dataset.
-
-## Method & architecture
-
-```mermaid
-flowchart TD
-    A[Speech files] --> B[16 kHz mono / four-second crop or pad]
-    B --> C[128-bin Mel spectrogram]
-    C --> D[Baseline CNN]
-    C --> E[Deeper CNN with batch normalization]
-    C --> F[ImageNet-initialized ViT-B/16 adapted to one channel]
-    D --> G[Fine-tuning and held-out evaluation]
-    E --> G
-    F --> G
-    G --> H[Checkpoint used by a separate inference API]
+```sh
+python -m pip install torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python predict_voice.py "FakeVsRealDataset(for-original)/testing/real/file1.wav"
 ```
 
-The CNN baseline has three convolution blocks. The deeper CNN adds a fourth block and batch normalization. ViT inputs resize to 224×224; its input projection is adapted for one-channel spectrograms. Fine-tuning uses time/frequency masking, lower learning rates and gradient clipping.
+For an RTX 3050 with a compatible driver use `cu126` in place of `cpu` in the index URL. Use WAV, FLAC or MP3 speech lasting 1–180 seconds. The classifier averages non-silent two-second windows across the file. Read `verdict` and `reason` first. A weak signal cannot establish authenticity.
 
-This is task-specific classifier training and transfer learning. No foundation language model is trained here.
+## Training and evaluation
 
-## Evaluation
+Obtain the [Fake or Real dataset](https://www.kaggle.com/datasets/mohammedabdeldayem/the-fake-or-real-dataset) under its applicable terms. The repository contains a few examples. Full evaluation needs both complete domains. Each input directory must contain `training`, `validation` and `testing`, each with `fake` and `real` subfolders.
 
-| Original-project model | Reported test accuracy |
-| --- | ---: |
-| Fine-tuned baseline CNN | **99.51%** |
-| Fine-tuned deeper CNN | **99.63%** |
-| Fine-tuned ViT | **99.75%** |
-
-**Provenance:** these are the original project's final results, retained following the author's confirmation. This smaller repository contains saved outputs from other experiments, so running or reading those cells is not a reproduction of the table. The original final evaluation artifact is not bundled here.
-
-The separate deployed web backend uses the **baseline CNN**. The ViT result should not be interpreted as the web app's measured production accuracy.
-
-### Evaluation limits
-
-Dataset composition, speaker/generator overlap, split construction and distribution shift affect generalization. No cross-dataset robustness, equal-error rate or production false-positive rate is claimed. The current helper averages batch accuracies and skips batches containing unreadable samples; audit those details before comparing runs. Some saved experiments contain non-finite losses.
-
-## Explore & run
-
-Use a Python environment with compatible PyTorch/Torchaudio/Torchvision versions and Jupyter. GPU acceleration is useful for training.
-
-```bash
-git clone https://github.com/Laabh-Gupta/Voice_Anti_Spoofing_System.git
-cd Voice_Anti_Spoofing_System
-python -m venv .venv
+```sh
+python prepare_baseline.py
+python train_voice.py --original "FakeVsRealDataset(for-original)" --rerecorded "FakeVsRealDataset(for-rerec)/for-rerecorded"
+python train_voice.py --evaluate-only
 ```
 
-Activate the environment, then install the notebook dependencies:
+Preparation verifies the baseline SHA-256 and copies or downloads it for comparison. Training uses seed 42, 12,000 clips, 2,000 validation clips, batch size 32 and 12 epochs. It excludes exact byte duplicates across splits, normalizes log-mel features, applies time and frequency masking and chooses the checkpoint by the lower validation balanced accuracy across domains. The best epoch was 10. The original run peaked at 200 MiB of allocated GPU tensors.
 
-```bash
-python -m pip install torch torchaudio torchvision numpy matplotlib scikit-learn tqdm soundfile jupyterlab
-jupyter lab
-```
+The default output directory is `runs/voice`. Use `--out` to preserve an earlier experiment. Evaluation uses the generated checkpoint if present and otherwise uses the bundled one. Pass the same data paths to both commands if you change them. See [training history](results/training.json) and [test counts](results/test.json).
 
-These notebooks do not provide a locked training environment. Select a PyTorch build appropriate to your hardware, set dataset paths, and check device/AMP compatibility before a long run.
+| Test domain | Clips | Baseline first 4 s | Compact CNN | Real flagged fake | Synthetic missed |
+|---|---:|---:|---:|---:|---:|
+| Original | 4,634 | 71.23% | 80.24% | 34 / 2,264 | 901 / 2,370 |
+| Re-recorded | 816 | 50.74% | 59.44% | 22 / 408 | 309 / 408 |
 
-| Notebook | Purpose |
-| --- | --- |
-| [FakeVsReal_1](FakeVsReal_1.ipynb) | Early data-loading and CNN experiments |
-| [SamplingDataset](SamplingDataset.ipynb) | Create a smaller dataset for iteration |
-| [FakeVsReal_2](FakeVsReal_2.ipynb) | Model definitions, training and evaluation |
-| [FakeVsReal_2_FineTunning](FakeVsReal_2_FineTunning.ipynb) | Load checkpoints, augment and fine-tune |
+Model columns show balanced accuracy at a forced threshold of 0.5. Error counts refer to the compact model. The app also abstains on uncertain results. The large drop from validation and the high number of missed re-recordings make speaker, generator and codec holdouts a priority. See the [evaluation and reproduction instructions](https://github.com/Laabh-Gupta/Anti-Spoofing/blob/main/EVALUATION.md).
 
-Read notebook cells in order. Fine-tuning expects the initial checkpoint files to exist; dataset paths and checkpoints are not portable simply because the notebooks are committed.
+## Earlier research
 
-For the current web setup, use the [application repository's run instructions](https://github.com/Laabh-Gupta/Voice-Anti-Spoofing-Web-App#run-locally). The `Baseline Web App/` and `ViT Web App/` folders here preserve earlier serving experiments.
+[Initial exploration](FakeVsReal_1.ipynb), [dataset sampling](SamplingDataset.ipynb), [CNN and ViT comparison](FakeVsReal_2.ipynb) and [fine-tuning](FakeVsReal_2_FineTunning.ipynb) document earlier four-second, 128-bin mel experiments. Install JupyterLab, scikit-learn, matplotlib and tqdm for notebook work and review local paths first. The fine-tuning notebook targets a smaller prototyping dataset. Its saved results come from a different run.
 
-## Demo
+| Original project model | Author-reported test accuracy |
+|---|---:|
+| Fine-tuned baseline CNN | 99.51% |
+| Fine-tuned deeper CNN | 99.63% |
+| Fine-tuned ViT | 99.75% |
 
-![Voice anti-spoofing web interface](Assets/image.png)
+The original final evaluation artifact is unavailable here. These historical results do not measure the current service. The Baseline and ViT web folders preserve earlier demos. Use the [current voice service](https://voiceantispoofing.netlify.app/) for new checks.
 
-The [live frontend](https://voiceantispoofing.netlify.app/) connects to an inference service; availability and cold-start delays depend on hosting and model downloads.
-
-## Stack & license
-
-**Python · PyTorch · Torchaudio · Torchvision · scikit-learn · Jupyter**<br>
-Serving companion: **FastAPI · React · Hugging Face Hub · Netlify · Render**.
+![Earlier voice interface](Assets/image.png)
 
 [MIT license](LICENCE).

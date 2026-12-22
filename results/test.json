@@ -1,0 +1,104 @@
+{
+  "legacy_first_4s": {
+    "original": {
+      "count": 4634,
+      "balanced_accuracy": 0.71231,
+      "real_flagged_fake": 0.02518,
+      "fake_missed": 0.55021,
+      "confusion_fake_real": [
+        [
+          1066,
+          1304
+        ],
+        [
+          57,
+          2207
+        ]
+      ]
+    },
+    "rerecorded": {
+      "count": 816,
+      "balanced_accuracy": 0.50735,
+      "real_flagged_fake": 0.0098,
+      "fake_missed": 0.97549,
+      "confusion_fake_real": [
+        [
+          10,
+          398
+        ],
+        [
+          4,
+          404
+        ]
+      ]
+    }
+  },
+  "baseline_windows": {
+    "original": {
+      "count": 4634,
+      "balanced_accuracy": 0.71041,
+      "real_flagged_fake": 0.02518,
+      "fake_missed": 0.55401,
+      "confusion_fake_real": [
+        [
+          1057,
+          1313
+        ],
+        [
+          57,
+          2207
+        ]
+      ]
+    },
+    "rerecorded": {
+      "count": 816,
+      "balanced_accuracy": 0.50735,
+      "real_flagged_fake": 0.0098,
+      "fake_missed": 0.97549,
+      "confusion_fake_real": [
+        [
+          10,
+          398
+        ],
+        [
+          4,
+          404
+        ]
+      ]
+    }
+  },
+  "compact_windows": {
+    "original": {
+      "count": 4634,
+      "balanced_accuracy": 0.80241,
+      "real_flagged_fake": 0.01502,
+      "fake_missed": 0.38017,
+      "confusion_fake_real": [
+        [
+          1469,
+          901
+        ],
+        [
+          34,
+          2230
+        ]
+      ]
+    },
+    "rerecorded": {
+      "count": 816,
+      "balanced_accuracy": 0.59436,
+      "real_flagged_fake": 0.05392,
+      "fake_missed": 0.75735,
+      "confusion_fake_real": [
+        [
+          99,
+          309
+        ],
+        [
+          22,
+          386
+        ]
+      ]
+    }
+  }
+}
